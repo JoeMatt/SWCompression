@@ -4,12 +4,11 @@ import PackageDescription
 var package = Package(
     name: "SWCompression",
     platforms: [
-        .macOS(.v11),
-        .iOS(.v14),
-        .tvOS(.v14),
-        .watchOS(.v7),
-        // TODO: Enable after upgrading to Swift 5.9.
-        // .visionOS(.v1)
+        .macOS(.v14),
+        .iOS(.v17),
+        .tvOS(.v17),
+        .watchOS(.v9),
+        .visionOS(.v1),
     ],
     products: [
         .library(
