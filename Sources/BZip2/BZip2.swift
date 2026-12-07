@@ -143,6 +143,8 @@ public class BZip2: DecompressionAlgorithm {
             else { throw BZip2Error.wrongHuffmanGroups }
 
         let selectorsCount = bitReader.int(fromBits: 15)
+        guard selectorsCount > 0
+            else { throw BZip2Error.wrongSelector }
         var mtf = Array(0..<huffmanTablesCount)
 
         // It is impossible to calculate in advance how many bits encode table selectors. At minimum, if each selector
