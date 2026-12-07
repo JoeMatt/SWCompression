@@ -1,0 +1,20 @@
+name: Swift package
+
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop, 'codex/**']
+    tags: ['*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Swift package and CLI
+        run: swift build
