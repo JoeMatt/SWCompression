@@ -118,7 +118,7 @@ public struct GzipHeader: Codable, Sendable {
                 headerBytes.append(byte)
             }
 
-            guard reader.bytesLeft >= xlen && xlen >= 4
+            guard reader.bytesLeft >= xlen
                 else { throw GzipError.wrongMagic }
             while xlen > 0 {
                 // Each extra field starts with two ID bytes and a two-byte length.
